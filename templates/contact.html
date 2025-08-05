@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block title %}Contact{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-lg-8 mx-auto">
+        <div class="card shadow">
+            <div class="card-header bg-primary text-white">
+                <h2 class="card-title mb-0">Contact Us</h2>
+            </div>
+            <div class="card-body">
+                <h3 class="mb-3">Have questions or feedback?</h3>
+                <p>We're here to help with any questions about our fraud detection system.</p>
+                
+                <div class="row mt-4">
+                    <div class="col-md-6">
+                        <h4>Contact Information</h4>
+                        <p><strong>Email:</strong> 21jn1a0502@svcn.ac.in</p>
+                        <p><strong>Address:</strong> Sree Venkateswara College Of Engineering, North Rajupalem, Nellore</p>
+                        <h4>Batch A-17</h4>
+                        <h4>Project Guide : Ms.K.LAVANYA</h4>
+                        <li>A.HARISH (21JN1A0502)</li>
+                        <li>N.SRIJITHA (21JN1A0566)</li>
+                        <li>CH.MASTHANAIAH (21JN1A0531)</li>
+                        <li>M.MOHITH (21JN1A0559)</li>
+                        <li>D.REVANTH (21JN1A0541)</li>
+                    </div>
+                    <div class="col-md-6">
+                        <h4>Send us a message</h4>
+                        <form method="POST" action="{{ url_for('contact') }}">
+                            <div class="mb-3">
+                                <label for="name" class="form-label">Your Name</label>
+                                <input type="text" class="form-control" id="name" name="name" required>
+                            </div>
+                            <div class="mb-3">
+                                <label for="email" class="form-label">Your Email</label>
+                                <input type="email" class="form-control" id="email" name="email" required>
+                            </div>
+                            <div class="mb-3">
+                                <label for="message" class="form-label">Message</label>
+                                <textarea class="form-control" id="message" name="message" rows="3" required></textarea>
+                            </div>
+                            <button type="submit" class="btn btn-primary">Send Message</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block title %}About{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-lg-8 mx-auto">
+        <div class="card shadow">
+            <div class="card-header bg-primary text-white">
+                <h2 class="card-title mb-0">About Credit Card Fraud Detection System</h2>
+            </div>
+            <div class="card-body">
+                <h3 class="mb-3">Advanced Fraud Detection System</h3>
+                <p>A Credit Card Fraud Detection System is a specialized software solution designed to identify and prevent unauthorized or suspicious transactions. It uses advanced technologies such as machine learning, artificial intelligence, and data analytics to monitor transaction patterns and detect anomalies that may indicate fraud. These systems analyze various factors, including transaction location, frequency, amount, and user behavior, to assess the legitimacy of a transaction in real-time. When potential fraud is detected, the system can trigger alerts, block the transaction, or request additional verification. By reducing financial losses and increasing security, such systems play a critical role in safeguarding both consumers and businesses.</p>
+                
+                <h4 class="mt-4">How It Works</h4>
+                <p>Our system analyzes transaction descriptions using natural language processing and machine learning algorithms to detect patterns associated with fraudulent activity.</p>
+                <h6>Data Collection:</h6>
+                <p> The system gathers data from credit card transactions like description , amount.</p>
+                <h6>Preprocessing:</h6>
+                <p>The data is cleaned and prepared for analysis by removing errors and formatting inconsistencies.</p>
+                <h6>Model Training:</h6>
+                <p>Machine learning models are trained using historical transaction data labeled as "fraud" or "Normal".</p>
+                <h6>Fraud Detection:</h6>
+                <p>If a transaction significantly deviates from normal behavior, it is flagged as suspicious.</p>
+                <h4 class="mt-4">Key Features</h4>
+                <ul>
+                    <li>Real-time fraud detection</li>
+                    <li>Machine learning-powered analysis</li>
+                    <li>Secure user authentication</li>
+                    <li>Responsive design for all devices</li>
+                </ul>
+                
+                <h4 class="mt-4">Technology Stack</h4>
+                <ul>
+                    <li>Developed Frontend with "HTML5, Bootstrap 5, Jinja2"</li>
+                    <li>Developed Backend with Flask(Python)</li>
+                    <li>Used Machine Learning Technologies like Scikit-learn (LogisticRegression) to train the models</li>
+                    <li>Used Pandas, NumPy for Data processing</li>
+                    <li>Used FPDF2 for PDF Generation</li>
+                    <li>For Security Used Werkzeug hashing, Session encryption</li>
+                    <li>Used SQLite3 A Build-in Pyhton module for Database.</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

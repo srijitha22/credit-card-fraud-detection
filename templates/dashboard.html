@@ -1,0 +1,96 @@
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <div class="card shadow">
+            <div class="card-header bg-primary text-white">
+                <h2 class="card-title mb-0">Fraud Detection</h2>
+            </div>
+            <div class="card-body">
+                <p class="card-text">Predict if a transaction is fraudulent based on its description and amount.</p>
+                
+                <form method="POST" action="{{ url_for('dashboard') }}">
+                    <div class="mb-3">
+                        <label for="description" class="form-label">Transaction Description</label>
+                        <textarea class="form-control" id="description" name="description" rows="5" required>{{ description if description else '' }}</textarea>
+                        <div class="form-text">Minimum 3 words, only letters, numbers and commas allowed</div>
+                    </div>
+                    <div class="mb-3">
+                        <label for="amount" class="form-label">Transaction Amount (₹)</label>
+                        <input type="number" class="form-control" id="amount" name="amount" 
+                               value="{{ amount if amount else '' }}" 
+                               step="0.01" min="0" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Predict</button>
+                </form>
+
+                {% if prediction is not none %}
+                <div class="mt-4">
+                    <h4>Current Prediction Result:</h4>
+                    <div class="alert {% if prediction == 1 %}alert-danger{% else %}alert-success{% endif %}">
+                        <strong>Label: {{ prediction }}</strong><br>
+                        {% if prediction == 1 %}
+                        🚨 This transaction is FRAUDULENT (Amount: ₹{{ amount }})
+                        {% else %}
+                        ✅ This transaction is NORMAL (Amount: ₹{{ amount }})
+                        {% endif %}
+                    </div>
+                </div>
+                {% endif %}
+                <div class="mt-5">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <h4>Prediction History</h4>
+                        <div>
+                            {% if history %}
+                            <a href="{{ url_for('download_history') }}" class="btn btn-sm btn-success me-2">
+                                <i class="bi bi-download"></i> Download PDF
+                            </a>
+                            <a href="{{ url_for('clear_history') }}" class="btn btn-sm btn-danger" 
+                               onclick="return confirm('Are you sure you want to clear all history?');">
+                                <i class="bi bi-trash"></i> Clear History
+                            </a>
+                            {% endif %}
+                        </div>
+                    </div>
+                    {% if history %}
+                    <div class="table-responsive">
+                        <table class="table table-bordered">
+                            <thead class="table-dark">
+                                <tr>
+                                    <th>#</th>
+                                    <th>Time</th>
+                                    <th>Description</th>
+                                    <th>Amount</th>
+                                    <th>Result</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for item in history|reverse %}
+                                <tr class="{% if item.prediction == 1 %}table-danger{% else %}table-success{% endif %}">
+                                    <td>{{ loop.index }}</td>
+                                    <td>{{ item.timestamp }}</td>
+                                    <td>{{ item.description }}</td>
+                                    <td>₹{{ item.amount }}</td>
+                                    <td>
+                                        {% if item.prediction == 1 %}
+                                        <span class="badge bg-danger">🚨 FRAUD</span>
+                                        {% else %}
+                                        <span class="badge bg-success">✅ NORMAL</span>
+                                        {% endif %}
+                                    </td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                    {% else %}
+                    <div class="alert alert-info">No prediction history yet. Your predictions will appear here.</div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

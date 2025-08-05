@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}Home{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-lg-8 mx-auto">
+        <div class="card shadow">
+            <div class="card-header bg-primary text-white">
+                <h2 class="card-title mb-0">Welcome to Fraud Detection App</h2>
+            </div>
+            <div class="card-body">
+                <h3 class="mb-3">Advanced Credit Card Fraud Detection System</h3>
+                <p>Fraud Detection helps you detect potentially fraudulent transactions using machine learning technology.</p>
+                
+                <div class="text-center mt-4">
+                    {% if 'user' in session %}
+                        <a href="{{ url_for('dashboard') }}" class="btn btn-primary btn-lg">Predict Description</a>
+                    {% else %}
+                        <a href="{{ url_for('login') }}" class="btn btn-primary btn-lg me-3">Login</a>
+                        <a href="{{ url_for('register') }}" class="btn btn-outline-primary btn-lg">Register</a>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
